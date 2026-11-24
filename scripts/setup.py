@@ -17,8 +17,9 @@ Usage:
 
 The configuration it applies:
 - GROUP_BY_PROFILE, so a person's texts and calls share one conversation (one ball)
-- inactive/closed timeouts on SMS and VOICE (INACTIVE/CLOSED_TIMEOUT_MINUTES, default 1/3),
-  so the wall dims and seals quickly and a callback or text within the window reopens a ball
+- inactive/closed timeouts on SMS (INACTIVE/CLOSED_TIMEOUT_MINUTES, default 1/3), so the wall
+  dims and seals quickly and a text within the window reopens a ball; none on VOICE, so a call
+  closes on hang-up and never goes inactive mid-call
 - SMS capture rules for TWILIO_PHONE_NUMBER; no VOICE capture rules, because Agent Connect
   ingests ConversationRelay voice itself (capturing it too would bill transcription twice)
 - memoryExtractionEnabled, so Twilio writes observations and summaries natively
@@ -39,7 +40,7 @@ from typing import Any
 from dotenv import load_dotenv, set_key
 from twilio.base.exceptions import TwilioRestException
 
-from app.emotions import OPERATOR_PROMPT, operator_output_schema
+from app.lifecycle.emotions import OPERATOR_PROMPT, operator_output_schema
 from scripts.twilio_api import (
     IntelligenceApi,
     public_domain,
@@ -122,7 +123,9 @@ def configuration_payload(
                 "captureRules": [{"from": "*", "to": phone}, {"from": phone, "to": "*"}],
                 "statusTimeouts": timeouts,
             },
-            "VOICE": {"statusTimeouts": timeouts},
+            # No timeouts: the conversation closes on hang-up, as Twilio recommends for voice.
+            # Voice timers count from transcribed speech, so a quiet caller would go inactive.
+            "VOICE": {"statusTimeouts": None},
         },
         "statusCallbacks": [
             *others,

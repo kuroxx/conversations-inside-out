@@ -1,6 +1,6 @@
 """Give a phone number some memories before the demo, so the agent welcomes it back.
 
-Shows the "context" half of the story on the first text: the persona refers to what it
+Shows the "context" half of the story on the first text: the agent refers to what it
 already knows instead of starting cold.
 
 Usage:

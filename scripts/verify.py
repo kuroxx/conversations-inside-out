@@ -77,13 +77,18 @@ def main() -> int:
         rerun,
     )
     check(bool(config.memory_extraction_enabled), "Native memory extraction is on", rerun)
-    for channel in ("SMS", "VOICE"):
-        timeouts = (settings.get(channel) or {}).get("statusTimeouts") or {}
-        check(
-            timeouts.get("inactive") == inactive and timeouts.get("closed") == closed,
-            f"{channel} timeouts are {inactive}/{closed} min",
-            rerun,
-        )
+    sms_timeouts = (settings.get("SMS") or {}).get("statusTimeouts") or {}
+    check(
+        sms_timeouts.get("inactive") == inactive and sms_timeouts.get("closed") == closed,
+        f"SMS timeouts are {inactive}/{closed} min",
+        rerun,
+    )
+    # No voice timeouts: calls close on hang-up instead of going inactive mid-call.
+    check(
+        not (settings.get("VOICE") or {}).get("statusTimeouts"),
+        "VOICE has no timeouts (closes on hang-up)",
+        rerun,
+    )
     check(any(rule.get("to") == phone for rule in sms_rules), f"SMS to {phone} is captured", rerun)
     for path in CALLBACK_PATHS:
         check(
