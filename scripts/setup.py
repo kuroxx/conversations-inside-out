@@ -1,11 +1,11 @@
 """Create or update the Twilio resources Conversations Inside Out needs.
 
 First run (no TWILIO_CONVERSATION_CONFIGURATION_ID in .env):
-    creates a Conversation Memory Store, the emotion Language Operator, a Conversation
-    Intelligence Configuration and a Conversation Orchestrator Configuration, and writes
-    their IDs to .env.
+    creates a Conversation Memory Store, the emotion, trajectory and topics Language Operators,
+    a Conversation Intelligence Configuration and a Conversation Orchestrator Configuration,
+    and writes their IDs to .env.
 
-Later runs (the IDs are set): updates the operator and the Orchestrator configuration in
+Later runs (the IDs are set): updates the operators and the Orchestrator configuration in
 place. Run it again whenever the ngrok domain changes, so Twilio's callbacks point at the new
 URL. The Intelligence Configuration is replaced instead: a PUT on a live one creates an
 inactive version and its operators silently stop running.
@@ -26,7 +26,13 @@ from typing import Any
 from dotenv import load_dotenv, set_key
 from twilio.base.exceptions import TwilioRestException
 
-from app.lifecycle.emotions import OPERATOR_PROMPT, operator_output_schema
+from app.balls.emotions import OPERATOR_PROMPT, operator_output_schema
+from app.balls.insights import (
+    TOPICS_PROMPT,
+    TRAJECTORY_PROMPT,
+    topics_output_schema,
+    trajectory_output_schema,
+)
 from scripts.twilio_api import (
     IntelligenceApi,
     public_domain,
@@ -42,6 +48,8 @@ CALLBACK_PATHS = ("/webhook", "/webhooks/lifecycle")
 INTELLIGENCE_PATH = "/webhooks/intelligence"
 # TAC's call status route (TWILIO_VOICE_CALL_EVENT_PATH + /status); the app learns of hang-ups here.
 CALL_STATUS_PATH = "/twilio/call-events/status"
+# The trajectory operator runs every few exchanges: this many communications, replies included.
+TRAJECTORY_EVERY = 6
 
 
 def operator_payload() -> dict[str, Any]:
@@ -54,22 +62,57 @@ def operator_payload() -> dict[str, Any]:
     }
 
 
-def intelligence_payload(*, domain: str, operator_id: str) -> dict[str, Any]:
+def trajectory_operator_payload() -> dict[str, Any]:
+    return {
+        "displayName": f"{DISPLAY_NAME}-trajectory",
+        "description": "Whether the person's mood is improving, steady or worsening",
+        "prompt": TRAJECTORY_PROMPT,
+        "outputFormat": "JSON",
+        "outputSchema": trajectory_output_schema(),
+    }
+
+
+def topics_operator_payload() -> dict[str, Any]:
+    return {
+        "displayName": f"{DISPLAY_NAME}-topics",
+        "description": "Short topics a finished conversation was about",
+        "prompt": TOPICS_PROMPT,
+        "outputFormat": "JSON",
+        "outputSchema": topics_output_schema(),
+    }
+
+
+# .env variable, label and payload for each operator the app reads results from.
+OPERATORS = (
+    ("TWILIO_EMOTION_OPERATOR_ID", "emotion", operator_payload),
+    ("TWILIO_TRAJECTORY_OPERATOR_ID", "trajectory", trajectory_operator_payload),
+    ("TWILIO_TOPICS_OPERATOR_ID", "topics", topics_operator_payload),
+)
+
+
+def intelligence_payload(
+    *, domain: str, emotion_id: str, trajectory_id: str, topics_id: str
+) -> dict[str, Any]:
+    actions = [{"type": "WEBHOOK", "method": "POST", "url": f"https://{domain}{INTELLIGENCE_PATH}"}]
     return {
         "displayName": f"{DISPLAY_NAME}-intelligence",
         "description": DESCRIPTION,
         "rules": [
             {
-                "operators": [{"id": operator_id}],
+                "operators": [{"id": emotion_id}],
                 "triggers": [{"on": "COMMUNICATION", "parameters": {"count": 1}}],
-                "actions": [
-                    {
-                        "type": "WEBHOOK",
-                        "method": "POST",
-                        "url": f"https://{domain}{INTELLIGENCE_PATH}",
-                    }
-                ],
-            }
+                "actions": actions,
+            },
+            {
+                "operators": [{"id": trajectory_id}],
+                "triggers": [{"on": "COMMUNICATION", "parameters": {"count": TRAJECTORY_EVERY}}],
+                "actions": actions,
+            },
+            {
+                "operators": [{"id": topics_id}],
+                "triggers": [{"on": "CONVERSATION_END"}],
+                "actions": actions,
+            },
         ],
     }
 
@@ -179,22 +222,36 @@ def _update_configuration(configuration_id: str, payload: dict[str, Any]) -> Non
     print("  Updated")
 
 
-def _apply_intelligence(domain: str, operator_id: str | None) -> tuple[str, str]:
-    """Create or update the emotion operator, then create a fresh Intelligence Configuration."""
-    api = IntelligenceApi()
-    if operator_id:
-        print(f"Updating emotion operator {operator_id}...")
-        api.update_operator(operator_id, operator_payload())
-    else:
-        print("Creating emotion operator...")
-        operator_id = api.create_operator(operator_payload())
-        print(f"  Created {operator_id}")
-    print("Creating Conversation Intelligence Configuration...")
-    intelligence_id = api.create_configuration(
-        intelligence_payload(domain=domain, operator_id=operator_id)
+def _intelligence_payload(domain: str, ids: dict[str, str | None]) -> dict[str, Any]:
+    return intelligence_payload(
+        domain=domain,
+        emotion_id=ids["TWILIO_EMOTION_OPERATOR_ID"] or "<new emotion operator>",
+        trajectory_id=ids["TWILIO_TRAJECTORY_OPERATOR_ID"] or "<new trajectory operator>",
+        topics_id=ids["TWILIO_TOPICS_OPERATOR_ID"] or "<new topics operator>",
     )
+
+
+def _apply_intelligence(
+    domain: str, operator_ids: dict[str, str | None], env_file: Path
+) -> dict[str, str]:
+    """Create or update the operators, then create a fresh Intelligence Configuration."""
+    api = IntelligenceApi()
+    ids: dict[str, str] = {}
+    for env_name, label, payload in OPERATORS:
+        operator_id = operator_ids[env_name]
+        if operator_id:
+            print(f"Updating {label} operator {operator_id}...")
+            api.update_operator(operator_id, payload())
+        else:
+            print(f"Creating {label} operator...")
+            operator_id = api.create_operator(payload())
+            print(f"  Created {operator_id}")
+            _write_env(env_file, {env_name: operator_id})
+        ids[env_name] = operator_id
+    print("Creating Conversation Intelligence Configuration...")
+    intelligence_id = api.create_configuration(_intelligence_payload(domain, ids))
     print(f"  Created {intelligence_id}")
-    return operator_id, intelligence_id
+    return {**ids, "TWILIO_INTELLIGENCE_CONFIGURATION_ID": intelligence_id}
 
 
 def _delete_intelligence(intelligence_id: str) -> None:
@@ -248,7 +305,7 @@ def main() -> None:
     inactive = int(os.getenv("INACTIVE_TIMEOUT_MINUTES", "1"))
     closed = int(os.getenv("CLOSED_TIMEOUT_MINUTES", "3"))
     configuration_id = _env_id("TWILIO_CONVERSATION_CONFIGURATION_ID", new=args.new)
-    operator_id = _env_id("TWILIO_EMOTION_OPERATOR_ID", new=args.new)
+    operator_ids = {name: _env_id(name, new=args.new) for name, _, _ in OPERATORS}
     old_intelligence_id = _env_id("TWILIO_INTELLIGENCE_CONFIGURATION_ID", new=args.new)
 
     existing = _fetch_configuration(configuration_id) if configuration_id else None
@@ -271,11 +328,8 @@ def main() -> None:
 
     if args.dry_run:
         for label, body in (
-            ("Emotion operator", operator_payload()),
-            (
-                "Intelligence Configuration",
-                intelligence_payload(domain=domain, operator_id=operator_id or "<new operator>"),
-            ),
+            *((f"{name.capitalize()} operator", payload()) for _, name, payload in OPERATORS),
+            ("Intelligence Configuration", _intelligence_payload(domain, operator_ids)),
             (
                 "Orchestrator Configuration",
                 orchestrator_payload(
@@ -291,15 +345,9 @@ def main() -> None:
     if store_id is None:
         store_id = _create_store()
         _write_env(args.env_file, {"TWILIO_MEMORY_STORE_ID": store_id})
-    operator_id, intelligence_id = _apply_intelligence(domain, operator_id)
-    _write_env(
-        args.env_file,
-        {
-            "TWILIO_EMOTION_OPERATOR_ID": operator_id,
-            "TWILIO_INTELLIGENCE_CONFIGURATION_ID": intelligence_id,
-        },
-    )
-    payload = orchestrator_payload(store_id, intelligence_id)
+    created = _apply_intelligence(domain, operator_ids, args.env_file)
+    _write_env(args.env_file, created)
+    payload = orchestrator_payload(store_id, created["TWILIO_INTELLIGENCE_CONFIGURATION_ID"])
     if configuration_id:
         _update_configuration(configuration_id, payload)
     else:

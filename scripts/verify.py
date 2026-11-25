@@ -109,14 +109,19 @@ def main() -> int:
         print(f"  {exc}")
     operator_ids = {op.get("id") for rule in rules for op in rule.get("operators") or []}
     action_urls = {a.get("url") for rule in rules for a in rule.get("actions") or []}
-    check(
-        os.environ["TWILIO_EMOTION_OPERATOR_ID"] in operator_ids,
-        "Intelligence Configuration runs the emotion operator",
-        rerun,
-    )
+    for env_name, label in (
+        ("TWILIO_EMOTION_OPERATOR_ID", "emotion"),
+        ("TWILIO_TRAJECTORY_OPERATOR_ID", "trajectory"),
+        ("TWILIO_TOPICS_OPERATOR_ID", "topics"),
+    ):
+        check(
+            os.environ.get(env_name) in operator_ids,
+            f"Intelligence Configuration runs the {label} operator",
+            rerun,
+        )
     check(
         f"https://{domain}{INTELLIGENCE_PATH}" in action_urls,
-        f"Emotion results go to https://{domain}{INTELLIGENCE_PATH}",
+        f"Intelligence results go to https://{domain}{INTELLIGENCE_PATH}",
         "The ngrok domain changed? " + rerun,
     )
 
