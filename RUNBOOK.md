@@ -28,12 +28,15 @@ uv run python -m app.main          # then open http://localhost:8000
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `PERSONA` | `memory_keeper` | Agent prompt, a file in `personas/` |
-| `INACTIVE_TIMEOUT_MINUTES` | `1` | Idle time before a conversation goes inactive |
-| `CLOSED_TIMEOUT_MINUTES` | `3` | Idle time before it closes |
+| `INACTIVE_TIMEOUT_MINUTES` | `1` | Idle time before a text conversation goes inactive. Calls have no timeouts: they close on hang-up |
+| `CLOSED_TIMEOUT_MINUTES` | `3` | Idle time before a text conversation closes |
 | `OPENAI_MODEL` | `gpt-5.4-mini` | Model for the agent's replies |
+| `FRIEND_PHONE_NUMBER` | unset | Callers who turn sad or anxious are offered a call with this number (E.164). Unset turns it off. On a trial account, verify the number first |
+| `ESCALATION_THRESHOLD` | `0.5` | Blended sadness + anxiety (0–1) that triggers the offer |
+| `ESCALATION_MIN_MESSAGES` | `2` | Scored caller messages needed before the offer |
 
-Timeout changes take effect after rerunning `scripts.setup`.
+Timeout changes, and edits to `prompts/emotions.md`, take effect after rerunning
+`scripts.setup`. Edits to `prompts/agent.md` need only an app restart.
 
 ## Scripts
 
@@ -83,6 +86,8 @@ summaries.
 uv run python -m scripts.cleanup orchestrator <TWILIO_CONVERSATION_CONFIGURATION_ID>
 uv run python -m scripts.cleanup intelligence <TWILIO_INTELLIGENCE_CONFIGURATION_ID>
 uv run python -m scripts.cleanup operator <TWILIO_EMOTION_OPERATOR_ID>
+uv run python -m scripts.cleanup operator <TWILIO_TRAJECTORY_OPERATOR_ID>
+uv run python -m scripts.cleanup operator <TWILIO_TOPICS_OPERATOR_ID>
 uv run python -m scripts.cleanup memory <TWILIO_MEMORY_STORE_ID>
 rm -f data/wall.sqlite3
 ```

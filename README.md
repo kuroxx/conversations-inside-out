@@ -22,15 +22,17 @@ Twilio manages a conversation's lifecycle and memory.
 
 The app is Python and FastAPI, and the wall is a browser page that updates live. 
 
-Each person who texts or calls the demo number becomes an Inside Out–style memory ball. The ball's
-colour blends their emotions as they talk, and its state follows the conversation as Twilio manages
-it: it glows while they're active, dims when they go quiet, and seals onto a shelf as a memory when
-the conversation closes. If they come back later, the agent remembers them.
+Each person who texts or calls the demo number becomes a memory ball, inspired by Pixar's *Inside
+Out*. The ball's colour blends their emotions as they talk, and its state follows the conversation
+as Twilio manages it: it glows while they're active, dims when they go quiet, and seals onto a
+shelf as a memory when the conversation closes. If they come back later, the agent remembers them.
 
 - **Agent:** [Twilio Agent Connect](https://www.twilio.com/docs/conversations/agent-connect)
-  connects texts and calls to an OpenAI agent that replies to each person.
+  connects texts and calls to an agent built with the OpenAI Agents SDK, with the person's memories
+  added to its prompt.
 - **Mood:** [Conversation Intelligence](https://www.twilio.com/docs/conversations/intelligence)
-  scores each message for emotions, which set the ball's colours.
+  scores each message for emotions, which set the ball's colours, tracks whether the mood is
+  improving every few exchanges, and lists the conversation's topics when it closes.
 - **Timing:** [Conversation Orchestrator](https://www.twilio.com/docs/conversations/orchestrator)
   moves each conversation from active to inactive to closed.
 - **Context:** [Conversation Memory](https://www.twilio.com/docs/conversations/memory) stores
@@ -38,36 +40,42 @@ the conversation closes. If they come back later, the agent remembers them.
 
 ```mermaid
 flowchart LR
-  person([Text or call]) --> tac
+  user(["👤 User"]) --> text["💬 Text"] & voice["📞 Voice"]
+  text & voice --> tac
 
-  subgraph twilio[Twilio]
-    tac[Agent Connect]
-    ci[Conversation Intelligence]
-    orch[Conversation Orchestrator]
-    mem[Conversation Memory]
+  subgraph twilio[" "]
+    tac["<small>Twilio</small><br/><b>Agent Connect</b><br/><small>channels</small>"]
+    orch["<small>Conversation</small><br/><b>Orchestrator</b><br/><small>active → closed</small>"]
+    ci["<small>Conversation</small><br/><b>Intelligence</b><br/><small>emotion scores</small>"]
+    mem["<small>Conversation</small><br/><b>Memory</b><br/><small>summaries · observations</small>"]
   end
 
-  subgraph app[app/]
-    twilio_app[twilio_app.py]
-    agent[agent.py<br/>OpenAI]
-    lifecycle[lifecycle.py]
-    store[(store.py<br/>SQLite)]
-    events[events.py]
-    wall[wall.py]
-  end
+  app["<b>Your app</b><br/><small>OpenAI agent · wall</small>"]
+  screen(["🖥️ Wall on the big screen"])
 
-  tac <--> twilio_app
-  twilio_app <--> agent
-  ci -- emotions --> twilio_app
-  orch -- status --> twilio_app
-  mem -- summaries, memories --> twilio_app
-  twilio_app --> lifecycle
-  lifecycle --> store
-  lifecycle --> events
-  events --> wall
-  store --> wall
-  wall -- WebSocket --> screen([Wall on the big screen<br/>static/])
+  tac <-- "messages · replies" --> app
+  tac -- "captures the conversation" --> orch
+  orch -- "each message" --> ci
+  orch -- "status" --> app
+  ci -- "emotions" --> app
+  orch -- "on close: write summaries<br/>+ observations" --> mem
+  mem -- "recall" --> app
+  app --> screen
+
+  classDef tw fill:#1A1726,stroke:#E8899B,stroke-width:2px,color:#fff
+  classDef you fill:#1A1726,stroke:#5E5873,stroke-width:2px,color:#fff
+  class tac,orch,ci,mem tw
+  class user,text,voice,app,screen you
+  style twilio fill:none,stroke:none
 ```
+
+<sub>Coral borders are Twilio; grey is yours.</sub>
+
+
+## Disclaimer
+
+An independent demo inspired by Pixar's *Inside Out*. It isn't affiliated with or endorsed by
+Disney or Pixar.
 
 
 ## License
