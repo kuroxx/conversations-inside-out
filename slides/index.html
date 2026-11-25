@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversations Inside Out</title>
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+  <section class="title">
+    <div class="kicker">MEETUP</div>
+    <h1>Conversations Inside Out</h1>
+    <div class="byline">Anni Chen · Developer Evangelist @ Twilio</div>
+    <div class="socials">
+      <span><b>LinkedIn</b>in/anni-in-tech</span>
+      <span><b>Instagram</b>@anni_in_tech</span>
+      <span><b>X</b>@anni_in_tech</span>
+    </div>
+    <div class="balls" aria-hidden="true">
+      <div class="thread" style="left:338px;top:488px;width:96px;transform:rotate(-62deg)"></div>
+      <div class="ball " style="left:300px;top:140px;width:260px;height:260px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #B3DCD6 75%);box-shadow:0 0 130px #F4B6C266;animation-delay:-0s"></div>
+      <div class="ball " style="left:620px;top:60px;width:150px;height:150px;background:radial-gradient(circle at 35% 30%, #B3DCD6, #6FA9A1 75%);box-shadow:0 0 75px #B3DCD666;animation-delay:-2s"></div>
+      <div class="ball " style="left:640px;top:330px;width:200px;height:200px;background:radial-gradient(circle at 35% 30%, #E8899B, #8E5A8C 75%);box-shadow:0 0 100px #E8899B66;animation-delay:-4s"></div>
+      <div class="ball sealed" style="left:200px;top:470px;width:170px;height:170px;background:radial-gradient(circle at 35% 30%, #C9B8E8, #E8899B 75%);box-shadow:0 0 85px #C9B8E866;animation-delay:-1s"></div>
+      <div class="ball " style="left:460px;top:560px;width:130px;height:130px;background:radial-gradient(circle at 35% 30%, #EBD9A8, #E8899B 75%);box-shadow:0 0 65px #EBD9A866;animation-delay:-3s"></div>
+      <div class="ball dim" style="left:720px;top:640px;width:110px;height:110px;background:radial-gradient(circle at 35% 30%, #B3DCD6, #5E5873 75%);box-shadow:0 0 55px #B3DCD666;animation-delay:-5s"></div>
+      <div class="ball dim" style="left:60px;top:180px;width:90px;height:90px;background:radial-gradient(circle at 35% 30%, #E8899B, #5E5873 75%);box-shadow:0 0 45px #E8899B66;animation-delay:-6s"></div>
+      <div class="ball " style="left:820px;top:230px;width:60px;height:60px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #B3DCD6 75%);box-shadow:0 0 30px #F4B6C266;animation-delay:-2.5s"></div>
+    </div>
+    <aside class="notes">Hi everyone, I'm Anni. Grab your phone, because in a few minutes you'll help me read the room.</aside>
+  </section>
+
+  <section class="hook-tree">
+    <h2>What made your last conversation great?</h2>
+    <svg class="tree-svg" viewBox="0 0 1680 640" aria-label="One message, two paths: a forgotten conversation, or a relationship that grows">
+      <defs>
+        <radialGradient id="g-live" cx="35%" cy="30%"><stop offset="0" stop-color="#F4B6C2"/><stop offset=".75" stop-color="#E8899B"/><stop offset="1" stop-color="#8E5A8C"/></radialGradient>
+        <radialGradient id="g-sealed" cx="35%" cy="30%"><stop offset="0" stop-color="#F4B6C2"/><stop offset=".75" stop-color="#B3DCD6"/><stop offset="1" stop-color="#6FA9A1"/></radialGradient>
+        <radialGradient id="g-dim" cx="35%" cy="30%"><stop offset="0" stop-color="#5E5873"/><stop offset="1" stop-color="#1A1726"/></radialGradient>
+        <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+      </defs>
+
+      <!-- Ready on arrival: the message -->
+      <g>
+        <circle cx="70" cy="340" r="60" fill="#E8899B" opacity=".45" filter="url(#glow)"/>
+        <circle class="orb" cx="70" cy="340" r="44" fill="url(#g-live)"/>
+        <rect class="bubble" x="140" y="306" width="320" height="68" rx="34"/>
+        <text x="300" y="350" text-anchor="middle">Hi, it's me again!</text>
+      </g>
+
+      <!-- Click 1: both paths play, forgotten first, then remembered -->
+      <g class="fragment">
+        <path class="branch sad" d="M470,340 C540,340 520,540 590,540"/>
+        <g class="step" style="--d:.6s">
+          <rect class="bubble" x="600" y="506" width="430" height="68" rx="34"/>
+          <text x="815" y="550" text-anchor="middle">What's your order number?</text>
+        </g>
+        <path class="branch sad" style="--d:1.1s" d="M1040,540 L1100,540"/>
+        <circle class="step" style="--d:1.4s" cx="1150" cy="540" r="40" fill="url(#g-live)"/>
+        <text class="step say" style="--d:2s" x="815" y="616" text-anchor="middle">you: "…again? 😩"</text>
+        <circle class="step" style="--d:2.6s" cx="1150" cy="540" r="40" fill="url(#g-dim)"/>
+        <text class="step tag sad-t" style="--d:2.6s" x="1150" y="616" text-anchor="middle">forgotten</text>
+
+      <!-- then remembered, and it keeps going (starts after the forgotten path) -->
+      <g>
+        <path class="branch happy" style="--d:3s" d="M470,340 C540,340 520,170 600,170"/>
+        <g class="step" style="--d:3.7s">
+          <circle cx="640" cy="170" r="36" fill="url(#g-sealed)"/>
+          <rect class="bubble" x="440" y="40" width="400" height="56" rx="28"/>
+          <text class="small" x="640" y="77" text-anchor="middle">Hi Anni! About Tuesday's order?</text>
+        </g>
+        <path class="thread happy step" style="--d:4.5s" d="M680,170 L910,170"/>
+        <g class="step" style="--d:5s">
+          <circle cx="960" cy="170" r="44" fill="url(#g-sealed)"/>
+          <rect class="bubble" x="770" y="244" width="380" height="56" rx="28"/>
+          <text class="small" x="960" y="281" text-anchor="middle">How did the gift go?</text>
+          <text class="when" x="960" y="328" text-anchor="middle">a week later</text>
+        </g>
+        <path class="thread happy step" style="--d:5.8s" d="M1008,170 L1200,170"/>
+        <g class="step" style="--d:6.3s">
+          <circle cx="1254" cy="170" r="52" fill="url(#g-sealed)"/>
+          <rect class="bubble" x="1074" y="40" width="360" height="56" rx="28"/>
+          <text class="small" x="1254" y="77" text-anchor="middle">Your usual, Anni?</text>
+          <text class="when" x="1254" y="22" text-anchor="middle">months later</text>
+        </g>
+        <path class="thread happy step" style="--d:7.1s" d="M1310,170 L1470,170"/>
+        <g class="step" style="--d:7.6s">
+          <circle cx="1560" cy="170" r="96" fill="#B3DCD6" opacity=".35" filter="url(#glow)"/>
+          <circle class="orb" cx="1560" cy="170" r="64" fill="url(#g-sealed)" stroke="rgba(255,255,255,.4)" stroke-width="3"/>
+          <circle cx="1490" cy="250" r="22" fill="url(#g-sealed)"/>
+          <circle cx="1630" cy="252" r="18" fill="url(#g-sealed)"/>
+          <circle cx="1640" cy="94" r="14" fill="url(#g-sealed)"/>
+          <text class="tag happy-t" x="1560" y="316" text-anchor="middle">a relationship</text>
+        </g>
+      </g>
+      </g>
+    </svg>
+    <p class="sub fragment">Great conversations come down to <strong>timing</strong> and <strong>context</strong>.</p>
+    <aside class="notes">Think about your last great conversation. It often starts the same way: "Hi, it's me again." CLICK One path: "What's your order number?" Again? The conversation goes grey, and it ends right there. The other path: "Hi Anni, about Tuesday's order?" And it keeps going. A week later, "How did the gift go?" Months later, "Your usual, Anni?" Remembering doesn't just make one conversation better, it makes it last. It becomes a relationship. CLICK Good conversations come down to timing and context: reading the mood in the moment, and remembering what matters after. That's what we'll build tonight, so get your phone ready and help us read the room.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 01 the problem</div>
+    <h2>Why chat history isn't great memory</h2>
+    <p class="sub">The model is stateless. Your app re-sends the chat history every turn.</p>
+    <svg class="seq-svg" viewBox="0 0 1680 650" aria-label="Sequence diagram: the app re-sends chat history to a stateless model, until a new channel breaks the illusion">
+      <defs><marker id="ah-user" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#AAAAAA"/></marker><marker id="ah-req" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B3DCD6"/></marker><marker id="ah-model" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E8899B"/></marker><marker id="ah-bad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5E5873"/></marker><marker id="ah-bad-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5E5873"/></marker></defs>
+      <g>
+        <rect class="lane" x="40" y="0" width="220" height="56" rx="12"/><text class="lane-t" x="150" y="37" text-anchor="middle">User</text>
+        <rect class="lane" x="610" y="0" width="220" height="56" rx="12"/><text class="lane-t" x="720" y="37" text-anchor="middle">Your app</text>
+        <rect class="lane model" x="1190" y="0" width="220" height="56" rx="12"/><text class="lane-t" x="1300" y="37" text-anchor="middle">Model API</text>
+        <text class="note" x="1300" y="84" text-anchor="middle">stateless</text>
+        <line class="life" x1="150" y1="60" x2="150" y2="640"/><line class="life" x1="720" y1="60" x2="720" y2="640"/><line class="life" x1="1300" y1="96" x2="1300" y2="640"/>
+      </g>
+      <g class="fragment" data-fragment-index="1">
+        <line class="msg user" x1="150" y1="140" x2="720" y2="140" marker-end="url(#ah-user)"/><text class="lbl " x="435.0" y="128" text-anchor="middle">Hi, I'm Anni</text><line class="msg req" x1="720" y1="176" x2="1300" y2="176" marker-end="url(#ah-req)"/><rect class="chip u " x="999" y="144" width="16" height="20" rx="4"/><line class="msg model" x1="1300" y1="212" x2="150" y2="212" marker-end="url(#ah-model)"/><text class="lbl " x="435.0" y="200" text-anchor="middle">Hi Anni!</text>
+        <line class="msg user" x1="150" y1="270" x2="720" y2="270" marker-end="url(#ah-user)"/><text class="lbl " x="435.0" y="258" text-anchor="middle">What's my name?</text><line class="msg req" x1="720" y1="306" x2="1300" y2="306" marker-end="url(#ah-req)"/><rect class="chip u " x="977" y="274" width="16" height="20" rx="4"/><rect class="chip r " x="999" y="274" width="16" height="20" rx="4"/><rect class="chip u " x="1021" y="274" width="16" height="20" rx="4"/><line class="msg model" x1="1300" y1="342" x2="150" y2="342" marker-end="url(#ah-model)"/><text class="lbl " x="435.0" y="330" text-anchor="middle">You're Anni!</text><text class="tag ok-t" x="1350" y="314">the illusion</text>
+      </g>
+      <g class="fragment" data-fragment-index="2">
+        <line class="msg user" x1="150" y1="410" x2="720" y2="410" marker-end="url(#ah-user)"/><text class="lbl " x="435.0" y="398" text-anchor="middle">40 messages later…</text><line class="msg req" x1="720" y1="446" x2="1300" y2="446" marker-end="url(#ah-req)"/><rect class="chip u " x="858" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="880" y="414" width="16" height="20" rx="4"/><rect class="chip u " x="902" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="924" y="414" width="16" height="20" rx="4"/><rect class="chip u " x="946" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="968" y="414" width="16" height="20" rx="4"/><rect class="chip u " x="990" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="1012" y="414" width="16" height="20" rx="4"/><rect class="chip u " x="1034" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="1056" y="414" width="16" height="20" rx="4"/><rect class="chip u " x="1078" y="414" width="16" height="20" rx="4"/><rect class="chip r " x="1100" y="414" width="16" height="20" rx="4"/><text class="lbl" x="1140" y="432" text-anchor="middle">…</text><text class="tag warn-t" x="1350" y="454">cost ↑ · context rot</text>
+      </g>
+      <g class="fragment" data-fragment-index="3">
+        <rect class="break" x="0" y="490" width="1680" height="2"/>
+        <line class="msg bad" x1="150" y1="530" x2="720" y2="530" marker-end="url(#ah-bad)"/><text class="lbl bad-t" x="435.0" y="518" text-anchor="middle">📞 Do you know my name?</text><line class="msg bad" x1="720" y1="566" x2="1300" y2="566" marker-end="url(#ah-bad)"/><rect class="chip u bad" x="999" y="534" width="16" height="20" rx="4"/><line class="msg bad-m" x1="1300" y1="602" x2="150" y2="602" marker-end="url(#ah-bad-m)"/><text class="lbl bad-t" x="435" y="590" text-anchor="middle">Sorry, I don't know your name.</text><text class="tag bad-t" x="1350" y="574">new channel: no history</text>
+      </g>
+    </svg>
+    <div class="stat-badge"><div class="stat">74%</div><p>of customers are frustrated repeating themselves to a new agent</p><p class="source">Zendesk CX Trends 2026</p></div>
+    <aside class="notes">Here's how most chatbots "remember". CLICK Anni says hi. The app sends that message to the model API and gets a reply. Then Anni asks "what's my name?", and the model knows. But the model didn't remember anything: the model is stateless. Our app re-sent the whole history, all three messages. That's the illusion of memory. CLICK It works, until it doesn't. Forty messages later, every request re-sends everything. Costs go up, and the detail you need gets lost in the noise. Chroma tested 18 frontier models, and every one got worse as the input grew. That's context rot. CLICK And the moment Anni switches channels, say they call instead of text, the app starts a new session with an empty history. "Sorry, I don't know your name." That's a disconnected interaction, and customers feel it: 74% are frustrated when they have to repeat themselves to a new agent. Chat history isn't memory. And it carries no sense of timing either.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 01 the problem</div>
+    <h2>Why timing is hard at scale</h2>
+    <p class="sub">Thousands of conversations. Which need you right now?</p>
+    <div class="wall-layout">
+      <svg class="wall-svg" viewBox="0 0 960 480" aria-label="A wall of conversations: some frustrated, some quiet, some finished">
+        <defs>
+          <radialGradient id="w-live" cx="35%" cy="30%"><stop offset="0" stop-color="#F4B6C2"/><stop offset="1" stop-color="#9C8FA8"/></radialGradient>
+          <radialGradient id="w-mad" cx="35%" cy="30%"><stop offset="0" stop-color="#FFB3C0"/><stop offset="1" stop-color="#FF5C7A"/></radialGradient>
+          <radialGradient id="w-dim" cx="35%" cy="30%"><stop offset="0" stop-color="#3A3550"/><stop offset="1" stop-color="#0E0C17"/></radialGradient>
+          <radialGradient id="w-seal" cx="35%" cy="30%"><stop offset="0" stop-color="#E6F4F1"/><stop offset="1" stop-color="#6FA9A1"/></radialGradient>
+          <filter id="w-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+        </defs>
+        <g class="w-base"><circle cx="40" cy="40" r="24" fill="url(#w-live)"/><circle cx="120" cy="40" r="24" fill="url(#w-live)"/><circle cx="200" cy="40" r="24" fill="url(#w-live)"/><circle cx="280" cy="40" r="24" fill="url(#w-live)"/><circle cx="360" cy="40" r="24" fill="url(#w-live)"/><circle cx="440" cy="40" r="24" fill="url(#w-live)"/><circle cx="520" cy="40" r="24" fill="url(#w-live)"/><circle cx="600" cy="40" r="24" fill="url(#w-live)"/><circle cx="680" cy="40" r="24" fill="url(#w-live)"/><circle cx="760" cy="40" r="24" fill="url(#w-live)"/><circle cx="840" cy="40" r="24" fill="url(#w-live)"/><circle cx="920" cy="40" r="24" fill="url(#w-live)"/><circle cx="40" cy="120" r="24" fill="url(#w-live)"/><circle cx="120" cy="120" r="24" fill="url(#w-live)"/><circle cx="200" cy="120" r="24" fill="url(#w-live)"/><circle cx="280" cy="120" r="24" fill="url(#w-live)"/><circle cx="360" cy="120" r="24" fill="url(#w-live)"/><circle cx="440" cy="120" r="24" fill="url(#w-live)"/><circle cx="520" cy="120" r="24" fill="url(#w-live)"/><circle cx="600" cy="120" r="24" fill="url(#w-live)"/><circle cx="680" cy="120" r="24" fill="url(#w-live)"/><circle cx="760" cy="120" r="24" fill="url(#w-live)"/><circle cx="840" cy="120" r="24" fill="url(#w-live)"/><circle cx="920" cy="120" r="24" fill="url(#w-live)"/><circle cx="40" cy="200" r="24" fill="url(#w-live)"/><circle cx="120" cy="200" r="24" fill="url(#w-live)"/><circle cx="200" cy="200" r="24" fill="url(#w-live)"/><circle cx="280" cy="200" r="24" fill="url(#w-live)"/><circle cx="360" cy="200" r="24" fill="url(#w-live)"/><circle cx="440" cy="200" r="24" fill="url(#w-live)"/><circle cx="520" cy="200" r="24" fill="url(#w-live)"/><circle cx="600" cy="200" r="24" fill="url(#w-live)"/><circle cx="680" cy="200" r="24" fill="url(#w-live)"/><circle cx="760" cy="200" r="24" fill="url(#w-live)"/><circle cx="840" cy="200" r="24" fill="url(#w-live)"/><circle cx="920" cy="200" r="24" fill="url(#w-live)"/><circle cx="40" cy="280" r="24" fill="url(#w-live)"/><circle cx="120" cy="280" r="24" fill="url(#w-live)"/><circle cx="200" cy="280" r="24" fill="url(#w-live)"/><circle cx="280" cy="280" r="24" fill="url(#w-live)"/><circle cx="360" cy="280" r="24" fill="url(#w-live)"/><circle cx="440" cy="280" r="24" fill="url(#w-live)"/><circle cx="520" cy="280" r="24" fill="url(#w-live)"/><circle cx="600" cy="280" r="24" fill="url(#w-live)"/><circle cx="680" cy="280" r="24" fill="url(#w-live)"/><circle cx="760" cy="280" r="24" fill="url(#w-live)"/><circle cx="840" cy="280" r="24" fill="url(#w-live)"/><circle cx="920" cy="280" r="24" fill="url(#w-live)"/><circle cx="40" cy="360" r="24" fill="url(#w-live)"/><circle cx="120" cy="360" r="24" fill="url(#w-live)"/><circle cx="200" cy="360" r="24" fill="url(#w-live)"/><circle cx="280" cy="360" r="24" fill="url(#w-live)"/><circle cx="360" cy="360" r="24" fill="url(#w-live)"/><circle cx="440" cy="360" r="24" fill="url(#w-live)"/><circle cx="520" cy="360" r="24" fill="url(#w-live)"/><circle cx="600" cy="360" r="24" fill="url(#w-live)"/><circle cx="680" cy="360" r="24" fill="url(#w-live)"/><circle cx="760" cy="360" r="24" fill="url(#w-live)"/><circle cx="840" cy="360" r="24" fill="url(#w-live)"/><circle cx="920" cy="360" r="24" fill="url(#w-live)"/><circle cx="40" cy="440" r="24" fill="url(#w-live)"/><circle cx="120" cy="440" r="24" fill="url(#w-live)"/><circle cx="200" cy="440" r="24" fill="url(#w-live)"/><circle cx="280" cy="440" r="24" fill="url(#w-live)"/><circle cx="360" cy="440" r="24" fill="url(#w-live)"/><circle cx="440" cy="440" r="24" fill="url(#w-live)"/><circle cx="520" cy="440" r="24" fill="url(#w-live)"/><circle cx="600" cy="440" r="24" fill="url(#w-live)"/><circle cx="680" cy="440" r="24" fill="url(#w-live)"/><circle cx="760" cy="440" r="24" fill="url(#w-live)"/><circle cx="840" cy="440" r="24" fill="url(#w-live)"/><circle cx="920" cy="440" r="24" fill="url(#w-live)"/></g>
+        <g class="fragment" data-fragment-index="1"><circle cx="520" cy="360" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="360" cy="440" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="520" cy="120" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="680" cy="200" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="840" cy="360" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="920" cy="40" r="36" fill="#FF5C7A" opacity=".5" filter="url(#w-glow)"/><circle cx="520" cy="360" r="24" fill="url(#w-mad)"/><circle cx="360" cy="440" r="24" fill="url(#w-mad)"/><circle cx="520" cy="120" r="24" fill="url(#w-mad)"/><circle cx="680" cy="200" r="24" fill="url(#w-mad)"/><circle cx="840" cy="360" r="24" fill="url(#w-mad)"/><circle cx="920" cy="40" r="24" fill="url(#w-mad)"/></g>
+        <g class="fragment" data-fragment-index="2"><circle cx="280" cy="120" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="840" cy="40" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="920" cy="440" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="520" cy="280" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="680" cy="360" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="120" cy="200" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="40" cy="360" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="760" cy="200" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/><circle cx="440" cy="440" r="24" fill="url(#w-dim)" stroke="#5E5873" stroke-width="2"/></g>
+        <g class="fragment" data-fragment-index="3"><circle cx="520" cy="40" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="920" cy="360" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="840" cy="120" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="200" cy="360" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="40" cy="200" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="600" cy="440" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="200" cy="40" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="600" cy="200" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/><circle cx="440" cy="360" r="24" fill="url(#w-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/></g>
+      </svg>
+      <ul class="signals">
+        <li class="fragment" data-fragment-index="1"><i class="mad"></i><div><b>Mood shifts mid-conversation</b>Every message needs reading</div></li>
+        <li class="fragment" data-fragment-index="2"><i class="quiet"></i><div><b>Silence is a signal</b>Someone has to notice the pause</div></li>
+        <li class="fragment" data-fragment-index="3"><i class="done"></i><div><b>Done is the moment to act</b>After the fact is too late</div></li>
+      </ul>
+    </div>
+    <div class="stat-badge"><div class="stat">71%</div><p>of customers abandon experiences that feel irrelevant</p><p class="source">Twilio 2025 State of Customer Engagement</p></div>
+    <aside class="notes">And it's not one Anni. It's thousands of conversations happening at once, like the wall you're about to see. Timing means knowing which ones need you right now. CLICK Some people are getting frustrated, right now, mid-conversation. You only catch that if every message gets read as it arrives. CLICK Some have gone quiet. Are they coming back, or are they gone? Silence is a signal, but only if something is keeping time. CLICK And some are done. That's the moment to act: write the summary, keep what matters, follow up. Post-call analytics tell you tomorrow what you needed to know in the moment. And miss the moment, and the experience feels irrelevant: 71% of customers abandon experiences that feel irrelevant.</aside>
+  </section>
+
+  <section class="demo statement">
+    <div class="live">● LIVE DEMO</div>
+    <h2>Grab your phone 📱</h2>
+    <p class="sub">Text the number on the screen to join.</p>
+    <aside class="notes">Before I explain anything, let's see it. Grab your phone and text the number on the screen. Say hi and tell it your first name; only your first name shows up, never your number. Do: swap screens to the wall. Point out colours shifting. After 1 min a ball dims; after 3 it seals, click it to show summary, memories and emotion timeline. Text again from my phone to show the threaded return ball. Fallback if SMS is slow: "+ Add a memory". To skip waits: scripts.close_conversation. Leave the wall running; we'll come back to it. Then: so how does it actually work? [05:00]</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 02 how it works</div>
+    <h2>How a conversation becomes a memory ball</h2>
+    <svg class="arch-svg" viewBox="0 0 1680 640" aria-label="How Twilio services connect: Twilio Agent Connect, Conversation Orchestrator, Conversation Intelligence and Conversation Memory">
+      <defs>
+        <marker id="na" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#AAAAAA"/></marker>
+        <marker id="na-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#AAAAAA"/></marker>
+      </defs>
+      <g>
+        <rect class="nd " x="0" y="102.0" width="140" height="100" rx="14"/><text class="nt" x="70.0" y="161.0" text-anchor="middle">👤 User</text>
+        <line class="na" x1="140" y1="134.0" x2="170" y2="97.0" marker-end="url(#na)"/><line class="na" x1="140" y1="170.0" x2="170" y2="207.0" marker-end="url(#na)"/>
+        <rect class="nd " x="175" y="47.0" width="150" height="70" rx="14"/><text class="nt" x="250.0" y="91.0" text-anchor="middle">💬 Text</text><rect class="nd " x="175" y="187.0" width="150" height="70" rx="14"/><text class="nt" x="250.0" y="231.0" text-anchor="middle">📞 Voice</text>
+        <line class="na" x1="325" y1="82.0" x2="372" y2="132.0" marker-end="url(#na)"/><line class="na" x1="325" y1="222.0" x2="372" y2="172.0" marker-end="url(#na)"/>
+        <rect class="nd tw" x="380" y="90" width="260" height="124" rx="14"/><text class="np" x="510.0" y="124" text-anchor="middle">Twilio</text><text class="nt" x="510.0" y="158" text-anchor="middle">Agent Connect</text><text class="ns" x="510.0" y="192" text-anchor="middle">channels</text>
+        <line class="na" x1="650" y1="152.0" x2="1372" y2="152.0" marker-end="url(#na)" marker-start="url(#na-s)"/><text class="nl" x="1010" y="136.0" text-anchor="middle">messages · replies</text>
+        <rect class="nd " x="1380" y="90" width="300" height="124" rx="14"/><text class="nt" x="1530.0" y="148.0" text-anchor="middle">Your agent</text><text class="ns" x="1530.0" y="182.0" text-anchor="middle">OpenAI</text>
+      </g>
+      <g class="fragment">
+        <line class="na" x1="510" y1="224" x2="510" y2="392" marker-end="url(#na)"/><text class="nl" x="530" y="313.0" text-anchor="start">captures the conversation</text>
+        <rect class="nd tw" x="380" y="400" width="260" height="124" rx="14"/><text class="np" x="510.0" y="434" text-anchor="middle">Conversation</text><text class="nt" x="510.0" y="468" text-anchor="middle">Orchestrator</text><text class="ns" x="510.0" y="502" text-anchor="middle">active → closed</text>
+      </g>
+      <g class="fragment">
+        <line class="na" x1="650" y1="462.0" x2="872" y2="462.0" marker-end="url(#na)"/><text class="nl" x="761" y="446.0" text-anchor="middle">each message</text>
+        <rect class="nd tw" x="880" y="400" width="260" height="124" rx="14"/><text class="np" x="1010.0" y="434" text-anchor="middle">Conversation</text><text class="nt" x="1010.0" y="468" text-anchor="middle">Intelligence</text><text class="ns" x="1010.0" y="502" text-anchor="middle">emotion scores</text>
+        <line class="na" x1="1100" y1="392" x2="1400" y2="224" marker-end="url(#na)"/><text class="nl" x="1240" y="297.0" text-anchor="end">emotions</text>
+      </g>
+      <g class="fragment">
+        <rect class="nd tw" x="1380" y="400" width="300" height="124" rx="14"/><text class="np" x="1530.0" y="434" text-anchor="middle">Conversation</text><text class="nt" x="1530.0" y="468" text-anchor="middle">Memory</text><text class="ns sm" x="1530.0" y="502" text-anchor="middle">summaries · observations</text>
+        <path class="na" fill="none" d="M510,534 C510,624 1530,624 1530,542" marker-end="url(#na)"/><text class="nl" x="1020" y="580" text-anchor="middle">on close: write summaries + observations</text>
+        <line class="na" x1="1530" y1="392" x2="1530" y2="224" marker-end="url(#na)"/><text class="nl" x="1550" y="313.0" text-anchor="start">recall</text>
+      </g>
+    </svg>
+    <div class="legend"><span class="twilio">Twilio</span><span>Yours</span></div>
+    <aside class="notes">You start a conversation, by text or by voice. Twilio Agent Connect handles both channels and passes each message to your agent, which replies through OpenAI. CLICK Conversation Orchestrator captures every message into one conversation, groups text and voice from the same person, and moves it from active to inactive to closed. That's timing. CLICK As each message arrives, Conversation Intelligence scores it for emotions, and your agent gets those scores in real time. That's the ball's colour on the wall. CLICK And when Orchestrator closes the conversation, Conversation Memory writes summaries and observations to that person's profile. Next time they come back, your agent recalls them. That's context.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 02 how it works</div>
+    <h2>A conversation's life is short</h2>
+    <p class="sub">Timeouts run from the last message.</p>
+    <svg class="life-svg" viewBox="0 0 1680 600" aria-label="Conversation lifecycle: active, inactive after 1 minute quiet, closed after 3 minutes, then memories are written">
+      <defs>
+        <radialGradient id="l-live" cx="35%" cy="30%"><stop offset="0" stop-color="#FFB3C0"/><stop offset="1" stop-color="#E8899B"/></radialGradient>
+        <radialGradient id="l-dim" cx="35%" cy="30%"><stop offset="0" stop-color="#3A3550"/><stop offset="1" stop-color="#0E0C17"/></radialGradient>
+        <radialGradient id="l-seal" cx="35%" cy="30%"><stop offset="0" stop-color="#E6F4F1"/><stop offset="1" stop-color="#6FA9A1"/></radialGradient>
+        <filter id="l-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="16"/></filter>
+        <marker id="la" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#AAAAAA"/></marker>
+      </defs>
+      <g>
+        <text class="lt-s" x="136" y="282" text-anchor="middle">first message</text>
+        <line class="la" x1="40" y1="300" x2="232" y2="300" marker-end="url(#la)"/>
+        <circle cx="330" cy="300" r="96" fill="#E8899B" opacity=".45" filter="url(#l-glow)"/>
+        <circle cx="330" cy="300" r="80" fill="url(#l-live)"/>
+        <text class="lt" x="330" y="430" text-anchor="middle">ACTIVE</text>
+        <text class="lt-s" x="330" y="466" text-anchor="middle">glowing</text>
+      </g>
+      <g class="fragment">
+        <line class="la" x1="430" y1="300" x2="732" y2="300" marker-end="url(#la)"/>
+        <text class="lt-k" x="580" y="282" text-anchor="middle">1 min quiet</text>
+        <circle cx="830" cy="300" r="80" fill="url(#l-dim)" stroke="#5E5873" stroke-width="2"/>
+        <text class="lt" x="830" y="430" text-anchor="middle">INACTIVE</text>
+        <text class="lt-s" x="830" y="466" text-anchor="middle">dimmed</text>
+      </g>
+      <g class="fragment">
+        <path class="la" d="M800,204 C760,50 400,50 350,196" marker-end="url(#la)"/>
+        <text class="lt-k" x="580" y="70" text-anchor="middle">they text again → reopened</text>
+      </g>
+      <g class="fragment">
+        <line class="la" x1="930" y1="300" x2="1232" y2="300" marker-end="url(#la)"/>
+        <text class="lt-k" x="1080" y="282" text-anchor="middle">3 min quiet</text>
+        <circle cx="1330" cy="300" r="100" fill="#B3DCD6" opacity=".35" filter="url(#l-glow)"/>
+        <circle cx="1330" cy="300" r="80" fill="url(#l-seal)" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+        <text class="lt" x="1330" y="430" text-anchor="middle">CLOSED</text>
+        <text class="lt-s" x="1330" y="466" text-anchor="middle">sealed · memories written</text>
+      </g>
+      <g class="fragment">
+        <path class="la" d="M330,490 C330,590 1330,590 1330,500" marker-end="url(#la)"/>
+        <text class="lt-k" x="830" y="590" text-anchor="middle">closed by API or timeout</text>
+      </g>
+    </svg>
+    <aside class="notes">[08:30] Here's what you saw on the wall. CLICK The first message starts a conversation, and it's ACTIVE: the ball glows. CLICK Go quiet for a minute and Conversation Orchestrator moves it to INACTIVE: the ball dims. Both timers count from your last message. CLICK If you text again, it reopens; same conversation, same ball. CLICK Stay quiet for three minutes and it's CLOSED. That's the moment to act: Conversation Memory writes the summary and observations, and the ball seals. CLICK A conversation can also go straight from active to closed: your app can close it through the API, like we do when a call hangs up with no speech, or it hits the close timeout. Either way, closing is what triggers memory. Timing is what triggers context. Let's see how little code that takes.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 02 how it works</div>
+    <h2>How Orchestrator manages lifecycle</h2>
+    <p class="sub">Notice the grouping, the timeouts, and that memory extraction is one flag.</p>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>scripts/setup.py</span><span class="api">POST /v2/ControlPlane/Configurations</span></div>
+      <pre><code class="python" data-trim data-line-numbers="|1|4|5-6|7-13"><script type="text/template">
+timeouts = {"inactive": inactive, "closed": closed}
+payload: dict[str, Any] = {
+    # ...
+    "conversationGroupingType": "GROUP_BY_PROFILE",
+    "memoryStoreId": store_id,
+    "memoryExtractionEnabled": True,
+    "channelSettings": {
+        "SMS": {
+            # ...
+            "statusTimeouts": timeouts,
+        },
+        "VOICE": {"statusTimeouts": timeouts},
+    },
+      </script></code></pre>
+    </div>
+    <p class="api-foot">API reference · Create a Configuration · twilio.com/docs/api/conversations/v2/configuration/create-configuration</p>
+    <aside class="notes">[10:00] That whole lifecycle is config, not code. CLICK Two timeouts in minutes: 1 to go inactive, 3 to close, both counted from the last message. CLICK GROUP_BY_PROFILE means your texts and calls land in one conversation, so one ball. CLICK Link a Memory Store, and turn on memory extraction: when the conversation closes, Twilio writes the summary and memories for us. CLICK The same timeouts apply to SMS and voice, so a text after a call reopens the same ball.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 02 how it works</div>
+    <h2>How your agent recalls what matters</h2>
+    <p class="sub">Recall is a semantic search over everything a person's profile remembers.</p>
+    <div class="recall-layout">
+      <div class="win">
+        <div class="bar"><i></i><i></i><i></i><span>memory.py</span><span class="api">POST /v1/Stores/{storeId}/Profiles/{profileId}/Recall</span></div>
+        <pre><code class="python" data-trim data-noescape data-ln-start-from="37"><script type="text/template">
+recall = await self._client.retrieve_memory(
+    profile_id=profile_id,
+    query=query,
+    observations_limit=limit,
+    summaries_limit=0,
+    communications_limit=0,
+)
+        </script></code></pre>
+      </div>
+      <div class="recall-out">
+        <div class="fragment" data-fragment-index="1"><div class="q"><span>query</span>"late order"</div>
+        <div class="arrow-d">↓ semantic search over Anni's profile</div></div>
+        <ol class="fragment" data-fragment-index="2">
+          <li style="--d:0.15s"><i style="--w:92%"></i>Was frustrated by a late delivery</li>
+          <li style="--d:0.65s"><i style="--w:71%"></i>Ordered a gift for Tuesday</li>
+          <li style="--d:1.15s"><i style="--w:44%"></i>Prefers text over calls</li>
+        </ol>
+        <p class="hint fragment" data-fragment-index="2">Ranked observations · illustrative</p>
+      </div>
+    </div>
+    <p class="api-foot">API reference · Retrieve Memories · twilio.com/docs/conversations/memory/conversation-memory-concepts</p>
+    <aside class="notes">[11:30] Context is the other half. When Anni comes back, how does the agent know her? One call to Conversation Memory's Recall endpoint. CLICK You pass her profile and, optionally, a query, like "late order". Recall runs a semantic search, combined with keyword search, across everything on her profile and ranks it. CLICK The most relevant memory comes first, even if it doesn't use the same words. Here we ask only for observations; you can also ask for summaries and recent messages. Leave the query out and you get the newest. The wall's recall view uses this directly, and the agent's replies get it for free: Twilio Agent Connect calls Recall on every messaging turn.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 02 how it works</div>
+    <h2>How emotions are scored in real time</h2>
+    <p class="sub">One evaluation per turn, with the conversation so far as context.</p>
+    <div class="np1">
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>operator input (simplified)</span></div>
+        <div class="pl">
+<div class="ln">{</div>
+<div class="ln">  <span class="k">"communications"</span>: [</div>
+<div class="ln fragment" data-fragment-index="1">    { <span class="k">"author"</span>: <span class="s">"Anni"</span>, <span class="k">"text"</span>: <span class="s">"Hi, I&#39;m Anni"</span> },<em class="new fragment current-visible" data-fragment-index="1">◀ new</em></div>
+<div class="ln fragment" data-fragment-index="2">    { <span class="k">"author"</span>: <span class="s">"Agent"</span>, <span class="k">"text"</span>: <span class="s">"Hi Anni! How can I help?"</span> },<em class="new fragment current-visible" data-fragment-index="2">◀ new</em></div>
+<div class="ln fragment" data-fragment-index="3">    { <span class="k">"author"</span>: <span class="s">"Anni"</span>, <span class="k">"text"</span>: <span class="s">"My order&#39;s late. Again."</span> } <em class="new fragment current-visible" data-fragment-index="3">◀ new</em></div>
+<div class="ln dim fragment" data-fragment-index="4">    … next turn<em class="new fragment current-visible" data-fragment-index="4">◀ new</em></div>
+<div class="ln">  ]</div>
+<div class="ln">}</div>
+        </div>
+      </div>
+      <div class="win"><div class="bar"><i></i><i></i><i></i><span>operator output</span></div>
+        <div class="pl outs">
+<div class="o fragment current-visible" data-fragment-index="1"><div class="ln">{</div>
+<div class="ln">  <span class="k">"latest_speaker"</span>: <span class="s">"USER"</span>,</div>
+<div class="ln">  <span class="k">"joy"</span>: <span class="nm">0.7</span>,</div>
+<div class="ln">  <span class="k">"sadness"</span>: <span class="nm">0.0</span>,</div>
+<div class="ln">  <span class="k">"anger"</span>: <span class="nm">0.0</span>,</div>
+<div class="ln"><span class="c">  … 6 more emotions</span></div>
+<div class="ln">}</div></div>
+<div class="o fragment current-visible" data-fragment-index="2"><div class="ln">{</div>
+<div class="ln">  <span class="k">"latest_speaker"</span>: <span class="s">"AGENT"</span>,</div>
+<div class="ln">  <span class="k">"joy"</span>: <span class="nm">0.7</span>,</div>
+<div class="ln">  <span class="k">"sadness"</span>: <span class="nm">0.0</span>,</div>
+<div class="ln">  <span class="k">"anger"</span>: <span class="nm">0.0</span>,</div>
+<div class="ln"><span class="c">  … 6 more emotions</span></div>
+<div class="ln">}</div>
+<div class="ln"><span class="c">// skipped by our app</span></div></div>
+<div class="o fragment" data-fragment-index="3"><div class="ln">{</div>
+<div class="ln">  <span class="k">"latest_speaker"</span>: <span class="s">"USER"</span>,</div>
+<div class="ln">  <span class="k">"joy"</span>: <span class="nm">0.0</span>,</div>
+<div class="ln">  <span class="k">"sadness"</span>: <span class="nm">0.4</span>,</div>
+<div class="ln">  <span class="k">"anger"</span>: <span class="nm">0.8</span>,</div>
+<div class="ln"><span class="c">  … 6 more emotions</span></div>
+<div class="ln">}</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="ev-take">evaluations run: <b class="cnt"><span class="fragment current-visible" data-fragment-index="1">1</span><span class="fragment current-visible" data-fragment-index="2">2</span><span class="fragment" data-fragment-index="3">3</span></b><span class="fragment" data-fragment-index="4"> → n turns, n evaluations · real-time, at n× the runs</span></p>
+    <p class="api-foot">Trigger · {"on": "COMMUNICATION", "parameters": {"count": 1}} · twilio.com/docs/conversations/intelligence/define-rules</p>
+    <aside class="notes">How does the ball know how you feel? Conversation Intelligence runs a language operator, an LLM with our prompt and a JSON schema, and our trigger fires on every turn. That's one evaluation per turn, each with the conversation so far as context. CLICK Turn one: the operator gets Anni's first message and scores joy. CLICK The agent replies. That's a turn too, so the same evaluation runs again, now with two turns. The operator tells us the agent spoke last, and our app skips it. CLICK Anni says the order is late, again. Third run, three turns, and because it sees what came before, "Again." scores anger. CLICK And so on: every new turn, one more evaluation. That's what makes it real time, and it's the tradeoff: n turns means n runs. On voice it's more, because every spoken fragment is a turn, so you can raise the count to evaluate every few messages instead.</aside>
+  </section>
+
+  <section>
+    <div class="eyebrow">// 03 what's next</div>
+    <h2>Takeaways</h2>
+    <ol class="steps">
+      <li><div><strong>Make every conversation meaningful,</strong> with a person or an AI.</div></li>
+      <li><div><strong>Context:</strong> store memories on a profile, and recall what matters on any channel or session.</div></li>
+      <li><div><strong>Timing:</strong> surface insights while the conversation is live, so your agent or a human can step in before it's too late.</div></li>
+    </ol>
+    <aside class="notes">Three things to take home. First, make every conversation meaningful, whether it's person to person or person to AI; the same things make it good. Second, context: don't rely on chat history. Store memories on a profile with Conversation Memory, and recall what matters, whichever channel or session they come back on. Third, timing: surface insights while the conversation is still live, with Conversation Intelligence and Orchestrator, so your agent can adapt, or a human can step in, before it's too late.</aside>
+  </section>
+
+
+  <section class="closing">
+    <div class="kicker">Conversations Inside Out</div>
+    <h1>Thank you</h1>
+    <div class="repo">github.com/kuroxx/conversations-inside-out</div>
+    <div class="qr"><img src="assets/qr.svg" alt="QR code to the repo"></div>
+    <div class="balls" aria-hidden="true">
+      <div class="thread" style="left:330px;top:300px;width:170px;transform:rotate(28deg)"></div>
+      <div class="thread" style="left:560px;top:470px;width:120px;transform:rotate(70deg)"></div>
+      <div class="ball sealed" style="left:150px;top:180px;width:240px;height:240px;background:radial-gradient(circle at 35% 30%, #E6F4F1, #6FA9A1 75%);box-shadow:0 0 120px #E6F4F155;animation-delay:-0s"></div>
+      <div class="ball sealed" style="left:480px;top:330px;width:200px;height:200px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #B3DCD6 75%);box-shadow:0 0 100px #F4B6C255;animation-delay:-2s"></div>
+      <div class="ball sealed" style="left:560px;top:600px;width:150px;height:150px;background:radial-gradient(circle at 35% 30%, #B3DCD6, #6FA9A1 75%);box-shadow:0 0 75px #B3DCD655;animation-delay:-4s"></div>
+      <div class="ball sealed" style="left:230px;top:520px;width:180px;height:180px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #E8899B 75%);box-shadow:0 0 90px #F4B6C255;animation-delay:-1s"></div>
+      <div class="ball sealed" style="left:660px;top:120px;width:110px;height:110px;background:radial-gradient(circle at 35% 30%, #C9B8E8, #B3DCD6 75%);box-shadow:0 0 55px #C9B8E855;animation-delay:-3s"></div>
+      <div class="ball sealed" style="left:60px;top:460px;width:90px;height:90px;background:radial-gradient(circle at 35% 30%, #EBD9A8, #E8899B 75%);box-shadow:0 0 45px #EBD9A855;animation-delay:-5s"></div>
+      <div class="ball sealed" style="left:780px;top:420px;width:70px;height:70px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #B3DCD6 75%);box-shadow:0 0 35px #F4B6C255;animation-delay:-2.5s"></div>
+    </div>
+    <div class="socials">
+      <span><b>LinkedIn</b>in/anni-in-tech</span>
+      <span><b>Instagram</b>@anni_in_tech</span>
+      <span><b>X</b>@anni_in_tech</span>
+    </div>
+    <aside class="notes">Thank you! Scan the code for the repo: the RUNBOOK walks you through running the wall yourself, and it links the Orchestrator and Memory docs. [16:30]</aside>
+  </section>
+
+</div></div>
+
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/highlight.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+  // ?shot = static render for screenshots; ?check = also report overflow (scripts/check-deck.sh).
+  const params = new URLSearchParams(location.search);
+  const still = params.has('shot') || params.has('check');
+
+  Reveal.initialize({
+    width: 1920, height: 1080, margin: 0, center: false, hash: true,
+    slideNumber: 'c/t', transition: still ? 'none' : 'fade',
+    controls: !still, progress: !still, fragments: !still,
+    plugins: [RevealHighlight, RevealNotes],
+  }).then(() => { if (params.has('check')) checkDeck(); });
+
+  function checkDeck() {
+    const slides = Reveal.getSlides();
+    const problems = [];
+    slides.forEach((slide, i) => {
+      Reveal.slide(i);
+      const box = slide.getBoundingClientRect();
+      const label = `slide ${i + 1}`;
+      slide.querySelectorAll('*').forEach(el => {
+        if (el.closest('aside.notes')) return;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const what = el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : '');
+        const text = (el.textContent || '').trim().slice(0, 40);
+        if (r.right > box.right + 1 || r.bottom > box.bottom + 1 || r.left < box.left - 1 || r.top < box.top - 1)
+          problems.push(`${label}: ${what} extends past the slide edge ("${text}")`);
+        if (el.clientWidth && el.scrollWidth > el.clientWidth + 1)
+          problems.push(`${label}: ${what} content wider than its box ("${text}")`);
+        if (el.clientHeight && el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== 'visible')
+          problems.push(`${label}: ${what} content clipped vertically ("${text}")`);
+      });
+    });
+    const out = document.createElement('pre');
+    out.id = 'deck-check';
+    out.textContent = JSON.stringify({ slides: slides.length, problems: [...new Set(problems)] });
+    document.body.appendChild(out);
+  }
+</script>
+</body>
+</html>
