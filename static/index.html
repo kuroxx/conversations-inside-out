@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conversations Inside Out</title>
+    <link rel="stylesheet" href="/wall.css" />
+  </head>
+  <body>
+    <canvas id="wall" aria-label="Memory balls, one per conversation"></canvas>
+
+    <header class="masthead">
+      <h1>Conversations Inside Out</h1>
+      <p id="cta" class="cta">Connecting…</p>
+    </header>
+
+    <div class="top-right">
+      <div class="controls">
+        <button id="show-qr" class="control" type="button" aria-controls="qr" aria-expanded="false">Show QR code</button>
+        <button id="close-all" class="control" type="button">Close all conversations</button>
+        <button id="add-memory" class="control add-memory" type="button">+ Add a memory</button>
+        <button id="clear-examples" class="control" type="button">Clear examples</button>
+      </div>
+      <div class="sidebar">
+        <aside class="lifecycle" aria-label="Conversation lifecycle">
+          <ol>
+            <li><span class="dot dot-active"></span>Active <small>talking now</small></li>
+            <li><span class="dot dot-inactive"></span>Inactive <small id="inactive-after"></small></li>
+            <li><span class="dot dot-sealed"></span>Sealed <small id="closed-after"></small></li>
+          </ol>
+        </aside>
+        <section class="legend" aria-labelledby="legend-title">
+          <h2 id="legend-title" class="legend-title">Memories by emotion</h2>
+          <ul id="legend" class="legend-list" aria-label="Click an emotion to filter sealed memories"></ul>
+        </section>
+        <div class="filter">
+          <input id="filter-person" class="control filter-person" type="search" placeholder="Find a person"
+            aria-label="Filter sealed memories by person" autocomplete="off" />
+          <span id="filter-count" class="filter-count" aria-live="polite"></span>
+          <button id="show-recall" class="control" type="button" aria-controls="recall" aria-expanded="false"
+            disabled>Recall memories</button>
+        </div>
+      </div>
+    </div>
+
+    <ul id="ticker" class="ticker" aria-live="polite"></ul>
+    <div id="status" class="connection" hidden>Reconnecting…</div>
+
+    <div id="qr" class="overlay" hidden>
+      <div class="overlay-card qr-card">
+        <div class="qr-code" role="img" aria-label="QR code placeholder">QR code</div>
+        <p class="qr-caption">Placeholder, the real QR code goes here</p>
+      </div>
+    </div>
+
+    <div id="recall" class="overlay" hidden>
+      <div class="overlay-card recall-card" role="dialog" aria-labelledby="recall-title">
+        <h2 id="recall-title">Recall memories</h2>
+        <div id="recall-pick" hidden>
+          <p class="recall-step">Which one?</p>
+          <ul id="recall-people" class="recall-people"></ul>
+        </div>
+        <form id="recall-form" class="recall-form" hidden>
+          <p id="recall-form-step" class="recall-step">Search their memories</p>
+          <div class="recall-row">
+            <input id="recall-query" class="control recall-input" type="search"
+              placeholder="What to look for, or leave blank for the latest" aria-label="What to look for"
+              maxlength="1024" autocomplete="off" />
+            <button class="control" type="submit">Recall</button>
+          </div>
+          <ol id="recall-results" class="recall-results"></ol>
+        </form>
+      </div>
+    </div>
+
+    <section id="panel" class="panel" hidden aria-labelledby="panel-title">
+      <div class="panel-actions">
+        <button id="panel-add" class="add-memory panel-add" type="button">+ Add memory</button>
+        <button id="panel-close" class="panel-close" aria-label="Close">×</button>
+      </div>
+      <div id="panel-orb" class="panel-orb"></div>
+      <h2><span id="panel-title"></span> <span id="panel-handoff" class="tag" hidden>Handed off to a friend ♥</span></h2>
+      <p id="panel-meta" class="panel-meta"></p>
+
+      <h3>Conversation memory</h3>
+      <h4>Summary</h4>
+      <p id="panel-summary" class="panel-summary"></p>
+      <h4>Top observations</h4>
+      <ul id="panel-memories" class="panel-memories"></ul>
+
+      <h3>Conversation intelligence</h3>
+      <ul id="panel-intelligence" class="intel"></ul>
+    </section>
+
+    <script src="/wall.js" type="module"></script>
+  </body>
+</html>
