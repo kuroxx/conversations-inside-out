@@ -1,8 +1,5 @@
 """Give a phone number some memories before the demo, so the agent welcomes it back.
 
-Shows the "context" half of the story on the first text: the agent refers to what it
-already knows instead of starting cold.
-
 Usage:
     uv run python -m scripts.seed_profile +14155550142
     uv run python -m scripts.seed_profile +14155550142 -o "Loves rainy days" -o "Has a dog"

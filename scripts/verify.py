@@ -83,7 +83,6 @@ def main() -> int:
         f"SMS timeouts are {inactive}/{closed} min",
         rerun,
     )
-    # No voice timeouts: calls close on hang-up instead of going inactive mid-call.
     check(
         not (settings.get("VOICE") or {}).get("statusTimeouts"),
         "VOICE has no timeouts (closes on hang-up)",

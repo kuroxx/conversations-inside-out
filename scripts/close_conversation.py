@@ -1,8 +1,6 @@
 """Move a conversation to INACTIVE or CLOSED now, instead of waiting for the timeouts.
 
-Handy for rehearsals: the wall dims or seals the ball straight away, and Twilio starts
-extracting observations and summaries. Ball IDs are conversation IDs:
-`curl localhost:8000/api/balls`.
+Ball IDs are conversation IDs: `curl localhost:8000/api/balls`.
 
 Usage:
     uv run python -m scripts.close_conversation <conversation-id>

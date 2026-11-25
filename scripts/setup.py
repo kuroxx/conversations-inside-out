@@ -14,20 +14,6 @@ Usage:
     uv run python -m scripts.setup --dry-run   # show what would be sent
     uv run python -m scripts.setup             # create or update
     uv run python -m scripts.setup --new       # create fresh resources even if IDs are set
-
-The configuration it applies:
-- GROUP_BY_PROFILE, so a person's texts and calls share one conversation (one ball)
-- inactive/closed timeouts on SMS (INACTIVE/CLOSED_TIMEOUT_MINUTES, default 1/3), so the wall
-  dims and seals quickly and a text within the window reopens a ball; none on VOICE, so a call
-  closes on hang-up and never goes inactive mid-call
-- SMS capture rules for TWILIO_PHONE_NUMBER; no VOICE capture rules, because Agent Connect
-  ingests ConversationRelay voice itself (capturing it too would bill transcription twice)
-- memoryExtractionEnabled, so Twilio writes observations and summaries natively
-- status callbacks to TAC's /webhook and the wall's /webhooks/lifecycle
-- the Intelligence Configuration: one rule that runs the emotion operator on every
-  communication and posts results to /webhooks/intelligence
-
-It also points TWILIO_PHONE_NUMBER's incoming-call webhook at the app's /twiml.
 """
 
 import argparse
@@ -59,10 +45,9 @@ CALL_STATUS_PATH = "/twilio/call-events/status"
 
 
 def operator_payload() -> dict[str, Any]:
-    """The custom Language Operator that scores the nine emotions of each customer message."""
     return {
         "displayName": f"{DISPLAY_NAME}-emotions",
-        "description": "Scores the nine Inside Out emotions in the customer's latest message",
+        "description": "Scores the nine Inside Out emotions in the user's latest message",
         "prompt": OPERATOR_PROMPT,
         "outputFormat": "JSON",
         "outputSchema": operator_output_schema(),
@@ -100,10 +85,6 @@ def configuration_payload(
     intelligence_configuration_id: str | None = None,
     replaced_intelligence_id: str | None = None,
 ) -> dict[str, Any]:
-    """The full configuration body. Keeps unrelated callbacks and links from `existing`.
-
-    Links `intelligence_configuration_id` in place of `replaced_intelligence_id`.
-    """
     existing = existing or {}
     # Replace our callbacks (possibly on an old ngrok domain); keep anything else someone added.
     others = [
@@ -125,6 +106,8 @@ def configuration_payload(
             },
             # No timeouts: the conversation closes on hang-up, as Twilio recommends for voice.
             # Voice timers count from transcribed speech, so a quiet caller would go inactive.
+            # No capture rules: Agent Connect ingests ConversationRelay voice itself, and
+            # capturing it too would bill transcription twice.
             "VOICE": {"statusTimeouts": None},
         },
         "statusCallbacks": [
@@ -224,10 +207,7 @@ def _delete_intelligence(intelligence_id: str) -> None:
 
 
 def point_number_at_app(phone: str, domain: str) -> None:
-    """Send the number's calls to TAC's /twiml and hang-ups to its call status route.
-
-    SMS needs nothing here: the Orchestrator configuration captures it.
-    """
+    """SMS needs nothing here: the Orchestrator configuration captures it."""
     numbers = twilio_client().incoming_phone_numbers.list(phone_number=phone, limit=1)
     if not numbers:
         raise RuntimeError(f"{phone} is not a phone number on this Twilio account")

@@ -1,7 +1,4 @@
-"""Shared helpers for the Twilio setup and maintenance scripts.
-
-Every script authenticates with TWILIO_API_KEY / TWILIO_API_SECRET, like Agent Connect.
-"""
+"""Shared helpers for the Twilio setup and maintenance scripts."""
 
 import os
 import time
@@ -24,7 +21,6 @@ def required_env(name: str) -> str:
 
 
 def public_domain() -> str:
-    """TWILIO_VOICE_PUBLIC_DOMAIN without scheme or trailing slash."""
     domain = required_env("TWILIO_VOICE_PUBLIC_DOMAIN").strip().rstrip("/")
     for scheme in ("https://", "http://", "wss://", "ws://"):
         if domain.lower().startswith(scheme):
@@ -42,7 +38,6 @@ def twilio_client() -> Client:
 
 
 def wait_for(status_url: str, label: str) -> dict[str, Any]:
-    """Poll an asynchronous Twilio operation until it completes, and return its result."""
     with httpx.Client(auth=api_auth(), timeout=10) as client:
         for _ in range(POLL_ATTEMPTS):
             operation = client.get(status_url, headers={"Accept": "application/json"})
@@ -58,7 +53,7 @@ def wait_for(status_url: str, label: str) -> dict[str, Any]:
 
 
 def resource_id(result: dict[str, Any], label: str) -> str:
-    """Read the new resource's ID from the shapes Twilio async operations return."""
+    """Async operations return the new ID under different keys."""
     related = result.get("related") or {}
     found = result.get("id") or result.get("configurationId") or related.get("configurationId")
     if not found:
@@ -67,8 +62,6 @@ def resource_id(result: dict[str, Any], label: str) -> str:
 
 
 class MemoryApi:
-    """The few Conversation Memory endpoints the scripts need."""
-
     def __init__(self, store_id: str) -> None:
         self.store_id = store_id
         self._client = httpx.Client(base_url=MEMORY_BASE_URL, auth=api_auth(), timeout=15)
@@ -108,7 +101,6 @@ class MemoryApi:
         observations_limit: int = 10,
         summaries_limit: int = 5,
     ) -> dict[str, Any]:
-        """Recall by conversation context, by query, or (with neither) most recent first."""
         payload: dict[str, Any] = {
             "observationsLimit": observations_limit,
             "summariesLimit": summaries_limit,
@@ -121,8 +113,6 @@ class MemoryApi:
 
 
 class IntelligenceApi:
-    """The Conversation Intelligence v3 endpoints the scripts need (JSON only)."""
-
     def __init__(self) -> None:
         self._client = httpx.Client(base_url=INTELLIGENCE_BASE_URL, auth=api_auth(), timeout=15)
 
@@ -138,7 +128,6 @@ class IntelligenceApi:
         return str(self._request("POST", "/ControlPlane/Operators", payload).json()["id"])
 
     def update_operator(self, operator_id: str, payload: dict[str, Any]) -> None:
-        """Replace the operator's prompt and schema; the ETag guards against concurrent edits."""
         path = f"/ControlPlane/Operators/{operator_id}"
         current = self._request("GET", path)
         etag = current.headers.get("ETag")
