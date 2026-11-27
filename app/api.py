@@ -1,9 +1,11 @@
 """The wall's HTTP and WebSocket API: ball snapshots, live events, recall and presenter controls."""
 
 import asyncio
+import io
 import logging
 
-from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
+import segno
+from fastapi import APIRouter, HTTPException, Response, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel, Field
 
 from app.balls.emotions import LABELS, PALETTE, Emotion
@@ -48,6 +50,14 @@ async def wall_config(settings: SettingsDep) -> dict:
         "closed_timeout_minutes": settings.closed_timeout_minutes,
         "emotions": [{"id": e.value, "label": LABELS[e], "color": PALETTE[e]} for e in Emotion],
     }
+
+
+@router.get("/api/qr.svg")
+async def wall_qr(settings: SettingsDep) -> Response:
+    code = segno.make(f"tel:{settings.twilio_phone_number}", error="m")
+    svg = io.BytesIO()
+    code.save(svg, kind="svg", scale=8, border=2, dark="#07060d", light="#ffffff")
+    return Response(svg.getvalue(), media_type="image/svg+xml")
 
 
 @router.get("/api/balls")

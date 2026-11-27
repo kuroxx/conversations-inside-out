@@ -367,6 +367,12 @@ html, body {
 @keyframes slide-in { from { transform: translateX(40px); opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; transform: translateY(6px); } }
 
+.controls-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 .controls {
   display: flex;
   gap: 10px;
@@ -375,6 +381,11 @@ html, body {
 /* Stack the buttons where a row would run into the heading. */
 @media (max-width: 1600px) {
   .controls { flex-direction: column; align-items: stretch; }
+  .controls-group { flex-direction: row-reverse; }
+}
+
+@media (min-width: 1601px) {
+  .controls-group { flex-direction: column; align-items: flex-end; }
 }
 
 .control {
@@ -411,20 +422,25 @@ html, body {
   background: var(--glass);
 }
 
-.qr-card { text-align: center; }
-
-.qr-code {
-  display: grid;
-  place-items: center;
-  width: min(360px, 50vh);
-  aspect-ratio: 1;
-  border: 2px dashed rgba(255, 255, 255, 0.25);
-  border-radius: 12px;
-  color: var(--muted);
-  font-size: 18px;
+.qr-pop {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass);
+  text-align: center;
+  animation: fade-in 0.3s ease-out;
 }
 
-.qr-caption { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+.qr-pop[hidden] { display: none; }
+
+.qr-code {
+  display: block;
+  width: 180px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+}
+
+.qr-caption { margin: 10px 0 0; max-width: 180px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 
 .recall-card { width: min(560px, 92vw); }
 .recall-card h2 { margin: 0 0 4px; font-size: 22px; }
