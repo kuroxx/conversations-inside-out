@@ -15,11 +15,17 @@
     </header>
 
     <div class="top-right">
+      <div class="controls-group">
       <div class="controls">
         <button id="show-qr" class="control" type="button" aria-controls="qr" aria-expanded="false">Show QR code</button>
         <button id="close-all" class="control" type="button">Close all conversations</button>
         <button id="add-memory" class="control add-memory" type="button">+ Add a memory</button>
         <button id="clear-examples" class="control" type="button">Clear examples</button>
+      </div>
+      <div id="qr" class="qr-pop" hidden>
+        <img class="qr-code" src="/api/qr.svg" alt="QR code for the phone number" />
+        <p id="qr-phone" class="qr-caption"></p>
+      </div>
       </div>
       <div class="sidebar">
         <aside class="lifecycle" aria-label="Conversation lifecycle">
@@ -45,13 +51,6 @@
 
     <ul id="ticker" class="ticker" aria-live="polite"></ul>
     <div id="status" class="connection" hidden>Reconnecting…</div>
-
-    <div id="qr" class="overlay" hidden>
-      <div class="overlay-card qr-card">
-        <div class="qr-code" role="img" aria-label="QR code placeholder">QR code</div>
-        <p class="qr-caption">Placeholder, the real QR code goes here</p>
-      </div>
-    </div>
 
     <div id="recall" class="overlay" hidden>
       <div class="overlay-card recall-card" role="dialog" aria-labelledby="recall-title">

@@ -1,11 +1,13 @@
 import asyncio
 import hashlib
+import io
 import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
 import httpx
 import pytest
+import segno
 from fastapi import FastAPI
 from twilio.request_validator import RequestValidator
 
@@ -21,6 +23,21 @@ from app.twilio.orchestrator import build_lifecycle_router
 from tests.conftest import FakeMemory, Recorder, settle
 
 MAYA = "+14155550142"
+
+
+def _qr_svg(content: str) -> bytes:
+    out = io.BytesIO()
+    segno.make(content, error="m").save(
+        out, kind="svg", scale=8, border=2, dark="#07060d", light="#ffffff"
+    )
+    return out.getvalue()
+
+
+async def test_qr_code_is_an_svg(client: httpx.AsyncClient) -> None:
+    response = await client.get("/api/qr.svg")
+    assert response.headers["content-type"] == "image/svg+xml"
+    assert b"<svg" in response.content
+    assert response.content == _qr_svg("tel:+15555550100")
 
 
 async def test_config(client: httpx.AsyncClient) -> None:

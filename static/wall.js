@@ -40,11 +40,10 @@ async function init() {
   document.getElementById("panel-add").addEventListener("click", () => openId && addMemory(openId));
   document.getElementById("close-all").addEventListener("click", closeAll);
   document.getElementById("clear-examples").addEventListener("click", clearExamples);
-  for (const name of ["qr", "recall"]) {
-    document.getElementById(`show-${name}`).addEventListener("click", () => toggleOverlay(name));
-    const overlay = document.getElementById(name);
-    overlay.addEventListener("click", (e) => e.target === overlay && toggleOverlay(name, false));
-  }
+  document.getElementById("show-qr").addEventListener("click", toggleQr);
+  const recall = document.getElementById("recall");
+  document.getElementById("show-recall").addEventListener("click", () => toggleOverlay("recall"));
+  recall.addEventListener("click", (e) => e.target === recall && toggleOverlay("recall", false));
   document.getElementById("recall-people").addEventListener("click", (e) => {
     const button = e.target.closest("[data-ball]");
     if (button) choosePerson(button.dataset.ball);
@@ -59,7 +58,7 @@ async function init() {
   window.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     closePanel();
-    toggleOverlay("qr", false);
+    toggleQr(false);
     toggleOverlay("recall", false);
   });
   connect();
@@ -69,6 +68,7 @@ async function init() {
 function renderChrome(config) {
   const cta = document.getElementById("cta");
   cta.innerHTML = `Text or call <strong>${escapeHtml(formatPhone(config.phone_number))}</strong> to add your memory`;
+  document.getElementById("qr-phone").textContent = formatPhone(config.phone_number);
   document.getElementById("inactive-after").textContent =
     `texts, after ${config.inactive_timeout_minutes} min quiet`;
   document.getElementById("closed-after").textContent =
@@ -91,7 +91,7 @@ function resize() {
   canvas.width = width * dpr;
   canvas.height = height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  obstacles = [".controls", ".sidebar"].map((sel) => document.querySelector(sel).getBoundingClientRect());
+  obstacles = [".controls-group", ".sidebar"].map((sel) => document.querySelector(sel).getBoundingClientRect());
 }
 
 let retry = 0;
@@ -668,6 +668,15 @@ function toggleOverlay(name, show = document.getElementById(name).hidden) {
   document.getElementById(name).hidden = !show;
   document.getElementById(`show-${name}`).setAttribute("aria-expanded", String(show));
   if (show && name === "recall") openRecall();
+}
+
+function toggleQr(show) {
+  const pop = document.getElementById("qr");
+  const open = typeof show === "boolean" ? show : pop.hidden;
+  pop.hidden = !open;
+  document.getElementById("show-qr").setAttribute("aria-expanded", String(open));
+  document.getElementById("show-qr").textContent = open ? "Hide QR code" : "Show QR code";
+  resize();
 }
 
 let recallPeople = [];
