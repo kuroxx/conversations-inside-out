@@ -37,7 +37,7 @@ async def test_qr_code_is_an_svg(client: httpx.AsyncClient) -> None:
     response = await client.get("/api/qr.svg")
     assert response.headers["content-type"] == "image/svg+xml"
     assert b"<svg" in response.content
-    assert response.content == _qr_svg("tel:+15555550100")
+    assert response.content == _qr_svg("sms:+15555550100")
 
 
 async def test_config(client: httpx.AsyncClient) -> None:

@@ -54,7 +54,7 @@ async def wall_config(settings: SettingsDep) -> dict:
 
 @router.get("/api/qr.svg")
 async def wall_qr(settings: SettingsDep) -> Response:
-    code = segno.make(f"tel:{settings.twilio_phone_number}", error="m")
+    code = segno.make(f"sms:{settings.twilio_phone_number}", error="m")
     svg = io.BytesIO()
     code.save(svg, kind="svg", scale=8, border=2, dark="#07060d", light="#ffffff")
     return Response(svg.getvalue(), media_type="image/svg+xml")
