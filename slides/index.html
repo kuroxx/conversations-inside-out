@@ -32,7 +32,7 @@
       <div class="ball dim" style="left:60px;top:180px;width:90px;height:90px;background:radial-gradient(circle at 35% 30%, #E8899B, #5E5873 75%);box-shadow:0 0 45px #E8899B66;animation-delay:-6s"></div>
       <div class="ball " style="left:820px;top:230px;width:60px;height:60px;background:radial-gradient(circle at 35% 30%, #F4B6C2, #B3DCD6 75%);box-shadow:0 0 30px #F4B6C266;animation-delay:-2.5s"></div>
     </div>
-    <aside class="notes">Hi everyone, I'm Anni. Grab your phone, because in a few minutes you'll help me read the room.</aside>
+    <aside class="notes"><ul><li>Good conversations come down to timing and context.</li></ul></aside>
   </section>
 
   <section class="hook-tree">
@@ -101,7 +101,7 @@
       </g>
     </svg>
     <p class="sub fragment">Great conversations come down to <strong>timing</strong> and <strong>context</strong>.</p>
-    <aside class="notes">Think about your last great conversation. It often starts the same way: "Hi, it's me again." CLICK One path: "What's your order number?" Again? The conversation goes grey, and it ends right there. The other path: "Hi Anni, about Tuesday's order?" And it keeps going. A week later, "How did the gift go?" Months later, "Your usual, Anni?" Remembering doesn't just make one conversation better, it makes it last. It becomes a relationship. CLICK Good conversations come down to timing and context: reading the mood in the moment, and remembering what matters after. That's what we'll build tonight, so get your phone ready and help us read the room.</aside>
+    <aside class="notes"><ul><li>Remembering keeps a conversation going; forgetting ends it.</li><li>Good conversations come down to timing and context.</li></ul></aside>
   </section>
 
   <section>
@@ -130,7 +130,7 @@
       </g>
     </svg>
     <div class="stat-badge"><div class="stat">74%</div><p>of customers are frustrated repeating themselves to a new agent</p><p class="source">Zendesk CX Trends 2026</p></div>
-    <aside class="notes">Here's how most chatbots "remember". CLICK Anni says hi. The app sends that message to the model API and gets a reply. Then Anni asks "what's my name?", and the model knows. But the model didn't remember anything: the model is stateless. Our app re-sent the whole history, all three messages. That's the illusion of memory. CLICK It works, until it doesn't. Forty messages later, every request re-sends everything. Costs go up, and the detail you need gets lost in the noise. Chroma tested 18 frontier models, and every one got worse as the input grew. That's context rot. CLICK And the moment Anni switches channels, say they call instead of text, the app starts a new session with an empty history. "Sorry, I don't know your name." That's a disconnected interaction, and customers feel it: 74% are frustrated when they have to repeat themselves to a new agent. Chat history isn't memory. And it carries no sense of timing either.</aside>
+    <aside class="notes"><ul><li>The model is stateless; chat history only fakes memory.</li><li>It breaks across channels and degrades as it grows.</li></ul></aside>
   </section>
 
   <section>
@@ -158,14 +158,14 @@
       </ul>
     </div>
     <div class="stat-badge"><div class="stat">71%</div><p>of customers abandon experiences that feel irrelevant</p><p class="source">Twilio 2025 State of Customer Engagement</p></div>
-    <aside class="notes">And it's not one Anni. It's thousands of conversations happening at once, like the wall you're about to see. Timing means knowing which ones need you right now. CLICK Some people are getting frustrated, right now, mid-conversation. You only catch that if every message gets read as it arrives. CLICK Some have gone quiet. Are they coming back, or are they gone? Silence is a signal, but only if something is keeping time. CLICK And some are done. That's the moment to act: write the summary, keep what matters, follow up. Post-call analytics tell you tomorrow what you needed to know in the moment. And miss the moment, and the experience feels irrelevant: 71% of customers abandon experiences that feel irrelevant.</aside>
+    <aside class="notes"><ul><li>Timing means knowing which conversations need you right now.</li><li>Insights after the fact are too late.</li></ul></aside>
   </section>
 
   <section class="demo statement">
     <div class="live">● LIVE DEMO</div>
     <h2>Grab your phone 📱</h2>
     <p class="sub">Text the number on the screen to join.</p>
-    <aside class="notes">Before I explain anything, let's see it. Grab your phone and text the number on the screen. Say hi and tell it your first name; only your first name shows up, never your number. Do: swap screens to the wall. Point out colours shifting. After 1 min a ball dims; after 3 it seals, click it to show summary, memories and emotion timeline. Text again from my phone to show the threaded return ball. Fallback if SMS is slow: "+ Add a memory". To skip waits: scripts.close_conversation. Leave the wall running; we'll come back to it. Then: so how does it actually work? [05:00]</aside>
+    <aside class="notes"><ul><li>Text the number on the screen to join.</li><li>Swap screens to the wall.</li></ul></aside>
   </section>
 
   <section>
@@ -201,7 +201,7 @@
       </g>
     </svg>
     <div class="legend"><span class="twilio">Twilio</span><span>Yours</span></div>
-    <aside class="notes">You start a conversation, by text or by voice. Twilio Agent Connect handles both channels and passes each message to your agent, which replies through OpenAI. CLICK Conversation Orchestrator captures every message into one conversation, groups text and voice from the same person, and moves it from active to inactive to closed. That's timing. CLICK As each message arrives, Conversation Intelligence scores it for emotions, and your agent gets those scores in real time. That's the ball's colour on the wall. CLICK And when Orchestrator closes the conversation, Conversation Memory writes summaries and observations to that person's profile. Next time they come back, your agent recalls them. That's context.</aside>
+    <aside class="notes"><ul><li>Agent Connect handles channels; Orchestrator, Intelligence and Memory work together.</li><li>Closing a conversation is what writes its memories.</li></ul></aside>
   </section>
 
   <section>
@@ -248,7 +248,7 @@
         <text class="lt-k" x="830" y="590" text-anchor="middle">closed by API or timeout</text>
       </g>
     </svg>
-    <aside class="notes">[08:30] Here's what you saw on the wall. CLICK The first message starts a conversation, and it's ACTIVE: the ball glows. CLICK Go quiet for a minute and Conversation Orchestrator moves it to INACTIVE: the ball dims. Both timers count from your last message. CLICK If you text again, it reopens; same conversation, same ball. CLICK Stay quiet for three minutes and it's CLOSED. That's the moment to act: Conversation Memory writes the summary and observations, and the ball seals. CLICK A conversation can also go straight from active to closed: your app can close it through the API, like we do when a call hangs up with no speech, or it hits the close timeout. Either way, closing is what triggers memory. Timing is what triggers context. Let's see how little code that takes.</aside>
+    <aside class="notes"><ul><li>Every conversation is active, inactive or closed.</li><li>Closing, by timeout or API, triggers memory.</li></ul></aside>
   </section>
 
   <section>
@@ -274,7 +274,7 @@ payload: dict[str, Any] = {
       </script></code></pre>
     </div>
     <p class="api-foot">API reference · Create a Configuration · twilio.com/docs/api/conversations/v2/configuration/create-configuration</p>
-    <aside class="notes">[10:00] That whole lifecycle is config, not code. CLICK Two timeouts in minutes: 1 to go inactive, 3 to close, both counted from the last message. CLICK GROUP_BY_PROFILE means your texts and calls land in one conversation, so one ball. CLICK Link a Memory Store, and turn on memory extraction: when the conversation closes, Twilio writes the summary and memories for us. CLICK The same timeouts apply to SMS and voice, so a text after a call reopens the same ball.</aside>
+    <aside class="notes"><ul><li>The whole lifecycle is config, not code.</li><li>Grouping, timeouts and memory extraction in one payload.</li></ul></aside>
   </section>
 
   <section>
@@ -306,7 +306,7 @@ recall = await self._client.retrieve_memory(
       </div>
     </div>
     <p class="api-foot">API reference · Retrieve Memories · twilio.com/docs/conversations/memory/conversation-memory-concepts</p>
-    <aside class="notes">[11:30] Context is the other half. When Anni comes back, how does the agent know her? One call to Conversation Memory's Recall endpoint. CLICK You pass her profile and, optionally, a query, like "late order". Recall runs a semantic search, combined with keyword search, across everything on her profile and ranks it. CLICK The most relevant memory comes first, even if it doesn't use the same words. Here we ask only for observations; you can also ask for summaries and recent messages. Leave the query out and you get the newest. The wall's recall view uses this directly, and the agent's replies get it for free: Twilio Agent Connect calls Recall on every messaging turn.</aside>
+    <aside class="notes"><ul><li>Recall is a semantic search over a person's profile.</li><li>Agent Connect calls it on every turn for you.</li></ul></aside>
   </section>
 
   <section>
@@ -355,7 +355,7 @@ recall = await self._client.retrieve_memory(
     </div>
     <p class="ev-take">evaluations run: <b class="cnt"><span class="fragment current-visible" data-fragment-index="1">1</span><span class="fragment current-visible" data-fragment-index="2">2</span><span class="fragment" data-fragment-index="3">3</span></b><span class="fragment" data-fragment-index="4"> → n turns, n evaluations · real-time, at n× the runs</span></p>
     <p class="api-foot">Trigger · {"on": "COMMUNICATION", "parameters": {"count": 1}} · twilio.com/docs/conversations/intelligence/define-rules</p>
-    <aside class="notes">How does the ball know how you feel? Conversation Intelligence runs a language operator, an LLM with our prompt and a JSON schema, and our trigger fires on every turn. That's one evaluation per turn, each with the conversation so far as context. CLICK Turn one: the operator gets Anni's first message and scores joy. CLICK The agent replies. That's a turn too, so the same evaluation runs again, now with two turns. The operator tells us the agent spoke last, and our app skips it. CLICK Anni says the order is late, again. Third run, three turns, and because it sees what came before, "Again." scores anger. CLICK And so on: every new turn, one more evaluation. That's what makes it real time, and it's the tradeoff: n turns means n runs. On voice it's more, because every spoken fragment is a turn, so you can raise the count to evaluate every few messages instead.</aside>
+    <aside class="notes"><ul><li>One evaluation per turn, with the conversation so far as context.</li><li>Real time, at the cost of n runs for n turns.</li></ul></aside>
   </section>
 
   <section>
@@ -366,7 +366,7 @@ recall = await self._client.retrieve_memory(
       <li><div><strong>Context:</strong> store memories on a profile, and recall what matters on any channel or session.</div></li>
       <li><div><strong>Timing:</strong> surface insights while the conversation is live, so your agent or a human can step in before it's too late.</div></li>
     </ol>
-    <aside class="notes">Three things to take home. First, make every conversation meaningful, whether it's person to person or person to AI; the same things make it good. Second, context: don't rely on chat history. Store memories on a profile with Conversation Memory, and recall what matters, whichever channel or session they come back on. Third, timing: surface insights while the conversation is still live, with Conversation Intelligence and Orchestrator, so your agent can adapt, or a human can step in, before it's too late.</aside>
+    <aside class="notes"><ul><li>Meaningful conversations, with a person or an AI.</li><li>Context: remember and recall. Timing: act while it's live.</li></ul></aside>
   </section>
 
 
@@ -391,7 +391,7 @@ recall = await self._client.retrieve_memory(
       <span><b>Instagram</b>@anni_in_tech</span>
       <span><b>X</b>@anni_in_tech</span>
     </div>
-    <aside class="notes">Thank you! Scan the code for the repo: the RUNBOOK walks you through running the wall yourself, and it links the Orchestrator and Memory docs. [16:30]</aside>
+    <aside class="notes"><ul><li>Scan for the repo and the RUNBOOK.</li></ul></aside>
   </section>
 
 </div></div>
